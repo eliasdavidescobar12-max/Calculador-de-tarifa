@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TARIFA DE TRANSPORTE</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #94a6b6;
+      color: #160b0bd8;
+      margin-top: 65px;
+    }
+
+    .BUS {
+      color: rgb(199, 8, 8);
+    }
+
+    .METRO {
+      color: rgb(108, 6, 204);
+    }
+
+    .TAXI  {
+      color: rgb(8, 116, 167);
+    }
+
+    .INTERMUNICIPAL {
+      color: purple;
+    }
+
+    .resultado {
+      background-color: rgb(48, 181, 190);
+      display: inline-block;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 0 10px rgba(12, 29, 187, 0.2);
+      margin-top: 40px;color: rgb(15, 4, 4);
+    }
+  </style>
+</head>
+<body>
+
+<script>
+  
+  let nombre = prompt("Ingrese su nombre:");
+  let tipo = parseInt(prompt("Seleccione el tipo de transporte:\n1. Bus Urbano\n2. Metro\n3. Taxi\n4. Intermunicipal"));
+  let condicion = parseInt(prompt("Seleccione su condición especial:\n1. Estudiante\n2. Adulto mayor\n3. Ninguna"));
+
+  let transporte = "";
+  let valorBase = 0;
+  let claseColor = "";
+
+
+  switch (tipo) {
+    case 1:
+      transporte = "Bus Urbano";
+      valorBase = 2500;
+      claseColor = "bus";
+      break;
+    case 2:
+      transporte = "Metro";
+      valorBase = 2800;
+      claseColor = "metro";
+      break;
+    case 3:
+      transporte = "Taxi";
+      valorBase = 5000;
+      claseColor = "taxi";
+      break;
+    case 4:
+      transporte = "Intermunicipal";
+      valorBase = 10000;
+      claseColor = "intermunicipal";
+      break;
+    default:
+      alert("LA OPCION DE TRANSPORTE NO ES VALIDA. Recargue la página e intente nuevamente, GRACIAS.");
+  }
+
+  
+  let descuento = 0;
+  let textoDescuento = "";
+
+  if (condicion === 1) {
+    descuento = 0.20;
+    textoDescuento = "EL Estudiante TIENE UN 20% de descuento)";
+  } else if (condicion === 2) {
+    descuento = 0.30;
+    textoDescuento = " El Adulto mayor tiene un (30% de descuento)";
+  } else {
+    descuento = 0;
+    textoDescuento = "Ninguna (no tiene descuento)";
+  }
+
+  let valorFinal = valorBase - (valorBase * descuento);
+
+  
+  document.write(`
+    <div class="resultado ${claseColor}">
+      <h1>💳 la Tarifa de Tu transporte elegido fue</h1>
+      <p><strong>Nombre:</strong> ${nombre}</p>
+      <p><strong>el Tipo de transporte elegido fue:</strong> ${transporte}</p>
+      <p><strong>la Condición especial:</strong> ${textoDescuento}</p>
+      <p><strong>el Valor total a pagar:</strong> $${valorFinal.toLocaleString("es-CO")}</p>
+    </div>
+  `);
+</script>
+
+</body>
+</html>
